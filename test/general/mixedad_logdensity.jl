@@ -48,6 +48,16 @@ if (AD isa Union{<:AutoReverseDiff,<:AutoEnzyme,<:AutoMooncake}) &&
                 last(LogDensityProblems.logdensity(model_ad, x))
         end
 
+        if AD isa AutoMooncake
+            @testset "Mooncake forward differentiates the primal density" begin
+                scalar_density(x) = LogDensityProblems.logdensity(model_ad, fill(x, d))
+                cache = Mooncake.prepare_derivative_cache(scalar_density, 3.0)
+                @test Mooncake.value_and_derivative!!(
+                    cache, (scalar_density, Mooncake.NoTangent()), (3.0, 1.0)
+                ) == (27.0, 18.0)
+            end
+        end
+
         @testset "custom rrule" begin
             out = DiffResults.DiffResult(0.0, zeros(d))
             AdvancedVI._value_and_gradient!(mixedad_test_fwd, out, AD, x, model_ad)

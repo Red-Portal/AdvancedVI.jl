@@ -6,6 +6,7 @@ using Mooncake
 
 Mooncake.@is_primitive(
     Mooncake.MinimalCtx,
+    Mooncake.ReverseMode,
     Tuple{
         typeof(LogDensityProblems.logdensity),
         AdvancedVI.MixedADLogDensityProblem,
