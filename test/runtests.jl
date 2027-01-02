@@ -83,6 +83,9 @@ if GROUP == "All" || GROUP == "AD"
     include("algorithms/klminrepgraddescent.jl")
     include("algorithms/klminscoregraddescent.jl")
     include("algorithms/klminrepgradproxdescent.jl")
+    if AD_str == "ForwardDiff" || AD_str == "Mooncake"
+        include("algorithms/repgrad_forward_sampling.jl")
+    end
 end
 
 if GROUP == "DynamicPPL"
